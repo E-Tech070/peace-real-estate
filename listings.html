@@ -1,0 +1,340 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Browse verified houses for sale, rentals and land across Udu, Warri, Effurun, Osubi and Ekpan, Delta State."
+    />
+    <title>All Listings | Peace Building and Real Estate</title>
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+    <link rel="canonical" href="https://YOUR-DOMAIN-HERE.com/listings.html" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Peace Building and Real Estate" />
+    <meta
+      property="og:title"
+      content="All Listings | Peace Building and Real Estate"
+    />
+    <meta
+      property="og:description"
+      content="Browse verified houses for sale, rentals and land across Udu, Warri, Effurun, Osubi and Ekpan, Delta State."
+    />
+    <meta
+      property="og:image"
+      content="https://YOUR-DOMAIN-HERE.com/images/house.jpg"
+    />
+    <meta
+      property="og:url"
+      content="https://YOUR-DOMAIN-HERE.com/listings.html"
+    />
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta
+      name="twitter:title"
+      content="All Listings | Peace Building and Real Estate"
+    />
+    <meta
+      name="twitter:description"
+      content="Browse verified houses for sale, rentals and land across Udu, Warri, Effurun, Osubi and Ekpan, Delta State."
+    />
+    <meta
+      name="twitter:image"
+      content="https://YOUR-DOMAIN-HERE.com/images/house.jpg"
+    />
+  </head>
+  <body>
+    <div class="grain"></div>
+
+    <!-- NAVBAR -->
+    <nav class="navbar">
+      <div class="nav-inner">
+        <a href="index.html" class="nav-brand">
+          <span class="logo-mark">
+            <svg viewBox="0 0 48 48" fill="none">
+              <circle
+                cx="24"
+                cy="24"
+                r="22"
+                stroke="#dfc088"
+                stroke-width="1.2"
+              />
+              <text
+                x="24"
+                y="30"
+                text-anchor="middle"
+                font-family="Cormorant Garamond, serif"
+                font-size="20"
+                font-weight="700"
+                fill="#dfc088"
+              >
+                P
+              </text>
+              <path
+                d="M9 30c2-4 5-6 8-6"
+                stroke="#dfc088"
+                stroke-width="1.1"
+                stroke-linecap="round"
+              />
+              <path
+                d="M39 30c-2-4-5-6-8-6"
+                stroke="#dfc088"
+                stroke-width="1.1"
+                stroke-linecap="round"
+              />
+            </svg>
+          </span>
+          <span class="nav-brand-text">
+            <span class="nav-logo">Peace<span>.</span></span>
+            <span class="nav-sub">Estates &amp; Homes</span>
+          </span>
+        </a>
+        <ul class="nav-links" id="navLinks">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="listings.html" class="active">For Sale</a></li>
+          <li><a href="listings.html?type=rent">To Let</a></li>
+          <li><a href="listings.html?type=land">Land</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="index.html#services">Services</a></li>
+          <li><a href="index.html#contact">Contact</a></li>
+        </ul>
+        <a
+          href="https://wa.me/2348075377421"
+          target="_blank"
+          rel="noopener"
+          class="nav-cta"
+        >
+          Chat on WhatsApp
+        </a>
+        <button class="hamburger" id="hamburger" aria-label="Toggle menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </nav>
+
+    <!-- PAGE HEADER -->
+    <section style="padding-top: 130px; padding-bottom: 2.5rem">
+      <div class="inner">
+        <p class="eyebrow">All Properties</p>
+        <h1 class="section-title">Browse <em>Listings</em></h1>
+        <p class="section-desc">
+          Every property below has been visited and its title documents checked
+          by our team.
+        </p>
+
+        <div class="filter-row" style="margin-top: 2.5rem">
+          <button class="filter-btn active" data-filter="all">All</button>
+          <button class="filter-btn" data-filter="sale">For Sale</button>
+          <button class="filter-btn" data-filter="rent">To Let</button>
+          <button class="filter-btn" data-filter="land">Land</button>
+        </div>
+
+        <div class="filter-row" style="margin-top: 0.75rem">
+          <select
+            id="bedFilter"
+            class="filter-select"
+            aria-label="Filter by bedrooms"
+          >
+            <option value="any">Any Beds</option>
+            <option value="1">1 Bed</option>
+            <option value="2">2 Beds</option>
+            <option value="3">3 Beds</option>
+            <option value="4">4+ Beds</option>
+          </select>
+          <select
+            id="priceFilter"
+            class="filter-select"
+            aria-label="Filter by price"
+          >
+            <option value="any">Any Price</option>
+            <option value="0-5000000">Under &#8358;5M</option>
+            <option value="5000000-10000000">&#8358;5M - &#8358;10M</option>
+            <option value="10000000-20000000">&#8358;10M - &#8358;20M</option>
+            <option value="20000000-50000000">&#8358;20M - &#8358;50M</option>
+            <option value="50000000-999999999">&#8358;50M+</option>
+          </select>
+        </div>
+      </div>
+    </section>
+
+    <!-- LISTINGS GRID -->
+    <section style="padding-top: 0">
+      <div class="inner">
+        <div class="listings-grid" id="listingsGrid">
+          <!-- Cards are rendered dynamically from js/properties-data.js below -->
+        </div>
+
+        <p
+          id="noResults"
+          style="
+            display: none;
+            text-align: center;
+            color: var(--muted-on-parchment);
+            padding: 3rem;
+          "
+        >
+          No listings match this filter yet — check back soon or message us on
+          WhatsApp for off-market options.
+        </p>
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+      <div class="footer-inner">
+        <div class="footer-brand">
+          <div class="footer-brand-row">
+            <span class="logo-mark">
+              <svg viewBox="0 0 48 48" fill="none">
+                <circle
+                  cx="24"
+                  cy="24"
+                  r="22"
+                  stroke="#dfc088"
+                  stroke-width="1.2"
+                />
+                <text
+                  x="24"
+                  y="30"
+                  text-anchor="middle"
+                  font-family="Cormorant Garamond, serif"
+                  font-size="20"
+                  font-weight="700"
+                  fill="#dfc088"
+                >
+                  P
+                </text>
+                <path
+                  d="M9 30c2-4 5-6 8-6"
+                  stroke="#dfc088"
+                  stroke-width="1.1"
+                  stroke-linecap="round"
+                />
+                <path
+                  d="M39 30c-2-4-5-6-8-6"
+                  stroke="#dfc088"
+                  stroke-width="1.1"
+                  stroke-linecap="round"
+                />
+              </svg>
+            </span>
+            <p class="footer-brand-logo">
+              Peace<span>.</span> Estates &amp; Homes
+            </p>
+          </div>
+          <p class="footer-desc">
+            Premium verified homes, rentals and land across Udu, Warri, Effurun,
+            Osubi and Ekpan, Delta State.
+          </p>
+        </div>
+        <div>
+          <h4>Explore</h4>
+          <a href="listings.html">For Sale</a>
+          <a href="listings.html?type=rent">To Let</a>
+          <a href="listings.html?type=land">Land</a>
+          <a href="about.html">About Us</a>
+          <a href="index.html#services">Services</a>
+        </div>
+        <div>
+          <h4>Contact</h4>
+          <a href="https://wa.me/2348075377421" target="_blank" rel="noopener"
+            >WhatsApp</a
+          >
+          <a href="tel:+2348075377421">Call Us</a>
+          <a href="tel:+2349016612226">Alt: 0901 661 2226</a>
+          <a href="index.html#contact">Udu, Delta State</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 Peace Building and Real Estate. All rights reserved.</p>
+      </div>
+    </footer>
+
+    <a
+      href="https://wa.me/2348075377421"
+      target="_blank"
+      rel="noopener"
+      class="wa-fab"
+      aria-label="WhatsApp"
+    >
+      <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor">
+        <path
+          d="M12 2C6.5 2 2 6.5 2 12c0 1.8.5 3.5 1.3 5L2 22l5.2-1.4c1.5.8 3.1 1.2 4.8 1.2 5.5 0 10-4.5 10-10S17.5 2 12 2zm0 18c-1.5 0-3-.4-4.2-1.1l-.3-.2-3.1.8.8-3-.2-.3C4.4 15 4 13.5 4 12c0-4.4 3.6-8 8-8s8 3.6 8 8-3.6 8-8 8zm4.4-6c-.2-.1-1.4-.7-1.6-.8-.2-.1-.4-.1-.5.1-.2.2-.6.8-.7.9-.1.2-.3.2-.5.1-1.4-.7-2.3-1.2-3.2-2.8-.2-.4.2-.4.6-1.2.1-.2 0-.4 0-.5-.1-.1-.5-1.3-.7-1.8-.2-.4-.4-.4-.5-.4h-.5c-.2 0-.4.1-.6.3-.2.2-.8.8-.8 1.9 0 1.1.8 2.2.9 2.4.1.2 1.6 2.5 4 3.4.6.2 1 .4 1.3.5.6.2 1.1.1 1.5.1.5-.1 1.4-.6 1.6-1.1.2-.5.2-1 .1-1.1-.1-.1-.2-.2-.4-.3z"
+        />
+      </svg>
+    </a>
+
+    <script src="js/properties-data.js"></script>
+    <script src="js/script.js"></script>
+    <script>
+      // ============================================================
+      // RENDER ALL LISTINGS FROM js/properties-data.js
+      // ============================================================
+      (function () {
+        var grid = document.getElementById("listingsGrid");
+        if (!grid || typeof PROPERTIES === "undefined") return;
+
+        var badgeClassFor = function (type) {
+          return type === "rent" ? "rent" : type === "land" ? "land" : "";
+        };
+
+        var specsHtmlFor = function (p) {
+          var parts = [];
+          if (p.beds) parts.push(p.beds + " Bed" + (p.beds > 1 ? "s" : ""));
+          if (p.baths) parts.push(p.baths + " Bath" + (p.baths > 1 ? "s" : ""));
+          if (p.size) parts.push(p.size);
+          return parts
+            .slice(0, 3)
+            .map(function (s) {
+              return "<span>" + s + "</span>";
+            })
+            .join("");
+        };
+
+        var cardsHtml = PROPERTIES.map(function (p) {
+          return (
+           '<a href="property.html?id=' + p.id + '" class="listing-card fade-in" data-category="' + p.type + '" data-beds="' + (p.beds || 0) + '" data-price="' + p.price + '">' +
+            '<div class="listing-img-wrap">' +
+            '<img src="' +
+            p.images[0] +
+            '" alt="' +
+            p.title +
+            '" loading="lazy" onerror="this.onerror=null;this.src=\'./images/placeholder.svg\';" />' +
+            '<span class="listing-type-badge ' +
+            badgeClassFor(p.type) +
+            '">' +
+            p.typeLabel +
+            "</span>" +
+            '<span class="verified-chip"><svg viewBox="0 0 24 24" fill="none" stroke="#123a2e" stroke-width="2.5"><path d="M5 13l4 4L19 7"/></svg></span>' +
+            "</div>" +
+            '<div class="listing-body">' +
+            '<p class="listing-landmark">📍 ' +
+            p.landmark +
+            "</p>" +
+            '<h3 class="listing-title">' +
+            p.title +
+            "</h3>" +
+            '<div class="listing-specs">' +
+            specsHtmlFor(p) +
+            "</div>" +
+            '<div class="listing-footer">' +
+            '<div class="listing-price">' +
+            p.priceLabel +
+            " <span>" +
+            p.priceFrequency +
+            "</span></div>" +
+            '<div class="listing-arrow">→</div>' +
+            "</div>" +
+            "</div>" +
+            "</a>"
+          );
+        }).join("");
+
+        grid.innerHTML = cardsHtml;
+      })();
+    </script>
+  </body>
+</html>

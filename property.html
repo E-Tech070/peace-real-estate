@@ -1,0 +1,692 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="View property details, photos and verified title information. Peace Building and Real Estate — Udu &amp; Warri."
+    />
+    <title id="pageTitle">
+      Property Details | Peace Building and Real Estate
+    </title>
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+    <link rel="canonical" href="https://YOUR-DOMAIN-HERE.com/property.html" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Peace Building and Real Estate" />
+    <meta
+      property="og:title"
+      content="Property Details | Peace Building and Real Estate"
+    />
+    <meta
+      property="og:description"
+      content="View property details, photos and verified title information. Peace Building and Real Estate — Udu & Warri."
+    />
+    <meta
+      property="og:image"
+      content="https://YOUR-DOMAIN-HERE.com/images/house.jpg"
+    />
+    <meta
+      property="og:url"
+      content="https://YOUR-DOMAIN-HERE.com/property.html"
+    />
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta
+      name="twitter:title"
+      content="Property Details | Peace Building and Real Estate"
+    />
+    <meta
+      name="twitter:description"
+      content="View property details, photos and verified title information. Peace Building and Real Estate — Udu & Warri."
+    />
+    <meta
+      name="twitter:image"
+      content="https://YOUR-DOMAIN-HERE.com/images/house.jpg"
+    />
+    <style>
+      .property-page {
+        padding-top: 130px;
+      }
+      .property-inner {
+        max-width: 1180px;
+        margin: 0 auto;
+        padding: 0 1.5rem;
+      }
+      .breadcrumb {
+        font-family: var(--body);
+        font-size: 0.78rem;
+        color: var(--muted-on-parchment);
+        margin-bottom: 1.5rem;
+      }
+      .breadcrumb a {
+        color: var(--clay-dark);
+        font-weight: 600;
+      }
+      .property-layout {
+        display: grid;
+        grid-template-columns: 1.5fr 1fr;
+        gap: 3rem;
+        align-items: start;
+      }
+      .gallery-main {
+        border-radius: var(--radius);
+        overflow: hidden;
+        aspect-ratio: 4/3;
+        margin-bottom: 0.75rem;
+        background: var(--parchment-2);
+      }
+      .gallery-main img {
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+      }
+      .gallery-thumbs {
+        display: flex;
+        gap: 0.6rem;
+        flex-wrap: wrap;
+      }
+      .gallery-thumbs img {
+        width: 80px;
+        height: 60px;
+        object-fit: contain;
+        background: var(--parchment-2);
+        border-radius: 6px;
+        cursor: pointer;
+        opacity: 0.55;
+        border: 2px solid transparent;
+        transition: all 0.2s;
+      }
+      .gallery-thumbs img.active-thumb {
+        opacity: 1;
+        border-color: var(--clay);
+      }
+      .property-header-row {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        gap: 1rem;
+        margin: 1.75rem 0 0.5rem;
+        flex-wrap: wrap;
+      }
+      .property-title {
+        font-family: var(--display);
+        font-size: clamp(1.6rem, 3vw, 2.3rem);
+        color: var(--ink);
+        font-weight: 600;
+      }
+      .property-badges {
+        display: flex;
+        gap: 0.5rem;
+        flex-wrap: wrap;
+      }
+      .badge-pill {
+        font-family: var(--body);
+        font-size: 0.68rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        padding: 0.4rem 0.9rem;
+        border-radius: 100px;
+      }
+      .badge-sale {
+        background: var(--ink);
+        color: var(--cream);
+      }
+      .badge-rent {
+        background: var(--forest);
+        color: var(--cream);
+      }
+      .badge-land {
+        background: var(--clay-dark);
+        color: var(--cream);
+      }
+      .badge-verified {
+        background: var(--clay);
+        color: var(--ink);
+        display: flex;
+        align-items: center;
+        gap: 5px;
+      }
+      .property-landmark {
+        font-family: var(--body);
+        font-size: 0.92rem;
+        color: var(--muted-on-parchment);
+        margin-bottom: 1.5rem;
+      }
+      .property-specs-row {
+        display: flex;
+        gap: 2.25rem;
+        padding: 1.35rem 0;
+        border-top: 1px solid var(--parchment-line);
+        border-bottom: 1px solid var(--parchment-line);
+        margin-bottom: 1.75rem;
+        flex-wrap: wrap;
+      }
+      .spec-item strong {
+        display: block;
+        font-family: var(--display);
+        font-size: 1.4rem;
+        color: var(--ink);
+      }
+      .spec-item span {
+        font-family: var(--body);
+        font-size: 0.68rem;
+        font-weight: 600;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: var(--muted-on-parchment);
+      }
+      .property-desc-block h3,
+      .amenities-block h3,
+      .title-doc-block h3,
+      .map-block h3,
+      .video-block h3 {
+        font-family: var(--display);
+        font-size: 1.2rem;
+        color: var(--ink);
+        margin-bottom: 0.85rem;
+        font-weight: 600;
+      }
+      .property-desc-block p {
+        color: var(--muted-on-parchment);
+        line-height: 1.9;
+        margin-bottom: 1.75rem;
+      }
+      .amenities-list {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.6rem;
+        margin-bottom: 1.75rem;
+      }
+      .amenity-chip {
+        background: var(--parchment-2);
+        border: 1px solid var(--parchment-line);
+        font-size: 0.82rem;
+        padding: 0.5rem 1.1rem;
+        border-radius: 100px;
+        color: var(--charcoal);
+      }
+      .title-doc-block {
+        background: #fff;
+        border: 1px solid var(--parchment-line);
+        border-radius: var(--radius);
+        padding: 1.6rem;
+        display: flex;
+        gap: 1.1rem;
+        align-items: flex-start;
+        margin-bottom: 1.75rem;
+      }
+      .title-doc-block p {
+        color: var(--muted-on-parchment);
+        font-size: 0.9rem;
+        line-height: 1.75;
+      }
+      .map-embed {
+        border-radius: var(--radius);
+        overflow: hidden;
+        border: 1px solid var(--parchment-line);
+        aspect-ratio: 16/9;
+        margin-bottom: 1rem;
+      }
+      .map-embed iframe {
+        width: 100%;
+        height: 100%;
+        border: 0;
+      }
+      .video-block {
+        margin-bottom: 1.75rem;
+      }
+      .video-wrap {
+        border-radius: var(--radius);
+        overflow: hidden;
+        border: 1px solid var(--parchment-line);
+        aspect-ratio: 16/9;
+        background: #000;
+      }
+      .video-wrap video {
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+      }
+      .contact-card {
+        background: var(--ink);
+        border-radius: var(--radius);
+        padding: 2.1rem;
+        position: sticky;
+        top: 100px;
+      }
+      .contact-price {
+        font-family: var(--display);
+        font-size: 1.9rem;
+        color: var(--brass-light);
+        font-weight: 700;
+        margin-bottom: 0.25rem;
+      }
+      .contact-price span {
+        font-family: var(--body);
+        font-size: 0.85rem;
+        color: var(--muted-on-ink);
+        font-weight: 400;
+      }
+      .contact-note {
+        color: var(--muted-on-ink);
+        font-size: 0.84rem;
+        margin-bottom: 1.5rem;
+      }
+      .agent-row {
+        display: flex;
+        align-items: center;
+        gap: 0.85rem;
+        padding: 1rem 0;
+        border-top: 1px solid rgba(199, 154, 84, 0.2);
+        border-bottom: 1px solid rgba(199, 154, 84, 0.2);
+        margin-bottom: 1.5rem;
+      }
+      .agent-avatar {
+        width: 46px;
+        height: 46px;
+        border-radius: 50%;
+        background: var(--clay);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-family: var(--display);
+        font-weight: 700;
+        color: var(--ink);
+        flex-shrink: 0;
+      }
+      .agent-row strong {
+        display: block;
+        color: var(--cream);
+        font-size: 0.92rem;
+      }
+      .agent-row span {
+        font-size: 0.76rem;
+        color: var(--muted-on-ink);
+      }
+      .contact-btns {
+        display: flex;
+        flex-direction: column;
+        gap: 0.75rem;
+      }
+      .not-found {
+        text-align: center;
+        padding: 6rem 1.5rem;
+      }
+      .not-found h2 {
+        font-family: var(--display);
+        font-size: 1.8rem;
+        color: var(--ink);
+        margin-bottom: 1rem;
+      }
+      .not-found p {
+        color: var(--muted-on-parchment);
+        margin-bottom: 2rem;
+      }
+      @media (max-width: 1024px) {
+        .property-layout {
+          grid-template-columns: 1fr;
+        }
+        .contact-card {
+          position: static;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="grain"></div>
+
+    <!-- NAVBAR -->
+    <nav class="navbar">
+      <div class="nav-inner">
+        <a href="index.html" class="nav-brand">
+          <span class="logo-mark">
+            <svg viewBox="0 0 48 48" fill="none">
+              <circle
+                cx="24"
+                cy="24"
+                r="22"
+                stroke="#dfc088"
+                stroke-width="1.2"
+              />
+              <text
+                x="24"
+                y="30"
+                text-anchor="middle"
+                font-family="Cormorant Garamond, serif"
+                font-size="20"
+                font-weight="700"
+                fill="#dfc088"
+              >
+                P
+              </text>
+              <path
+                d="M9 30c2-4 5-6 8-6"
+                stroke="#dfc088"
+                stroke-width="1.1"
+                stroke-linecap="round"
+              />
+              <path
+                d="M39 30c-2-4-5-6-8-6"
+                stroke="#dfc088"
+                stroke-width="1.1"
+                stroke-linecap="round"
+              />
+            </svg>
+          </span>
+          <span class="nav-brand-text">
+            <span class="nav-logo">Peace<span>.</span></span>
+            <span class="nav-sub">Estates &amp; Homes</span>
+          </span>
+        </a>
+        <ul class="nav-links" id="navLinks">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="listings.html">For Sale</a></li>
+          <li><a href="listings.html?type=rent">To Let</a></li>
+          <li><a href="listings.html?type=land">Land</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="index.html#services">Services</a></li>
+          <li><a href="index.html#contact">Contact</a></li>
+        </ul>
+        <a
+          href="https://wa.me/2348075377421"
+          target="_blank"
+          rel="noopener"
+          class="nav-cta"
+        >
+          Chat on WhatsApp
+        </a>
+        <button class="hamburger" id="hamburger" aria-label="Toggle menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </nav>
+
+    <div class="property-page">
+      <div class="property-inner" id="propertyContent">
+        <!-- Filled in dynamically by the script below, based on ?id= in the URL -->
+      </div>
+    </div>
+
+    <!-- FOOTER -->
+    <footer class="footer" style="margin-top: 5rem">
+      <div class="footer-inner">
+        <div class="footer-brand">
+          <div class="footer-brand-row">
+            <span class="logo-mark">
+              <svg viewBox="0 0 48 48" fill="none">
+                <circle
+                  cx="24"
+                  cy="24"
+                  r="22"
+                  stroke="#dfc088"
+                  stroke-width="1.2"
+                />
+                <text
+                  x="24"
+                  y="30"
+                  text-anchor="middle"
+                  font-family="Cormorant Garamond, serif"
+                  font-size="20"
+                  font-weight="700"
+                  fill="#dfc088"
+                >
+                  P
+                </text>
+                <path
+                  d="M9 30c2-4 5-6 8-6"
+                  stroke="#dfc088"
+                  stroke-width="1.1"
+                  stroke-linecap="round"
+                />
+                <path
+                  d="M39 30c-2-4-5-6-8-6"
+                  stroke="#dfc088"
+                  stroke-width="1.1"
+                  stroke-linecap="round"
+                />
+              </svg>
+            </span>
+            <p class="footer-brand-logo">
+              Peace<span>.</span> Estates &amp; Homes
+            </p>
+          </div>
+          <p class="footer-desc">
+            Premium verified homes, rentals and land across Udu, Warri, Effurun,
+            Osubi and Ekpan, Delta State.
+          </p>
+        </div>
+        <div>
+          <h4>Explore</h4>
+          <a href="listings.html">For Sale</a>
+          <a href="listings.html?type=rent">To Let</a>
+          <a href="listings.html?type=land">Land</a>
+          <a href="about.html">About Us</a>
+          <a href="index.html#services">Services</a>
+        </div>
+        <div>
+          <h4>Contact</h4>
+          <a href="https://wa.me/2348075377421" target="_blank" rel="noopener"
+            >WhatsApp</a
+          >
+          <a href="tel:+2348075377421">Call Us</a>
+          <a href="tel:+2349016612226">Alt: 0901 661 2226</a>
+          <a href="index.html#contact">Udu, Delta State</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 Peace Building and Real Estate. All rights reserved.</p>
+      </div>
+    </footer>
+
+    <a
+      href="https://wa.me/2348075377421"
+      target="_blank"
+      rel="noopener"
+      class="wa-fab"
+      aria-label="WhatsApp"
+    >
+      <svg width="27" height="27" viewBox="0 0 24 24" fill="currentColor">
+        <path
+          d="M12 2C6.5 2 2 6.5 2 12c0 1.8.5 3.5 1.3 5L2 22l5.2-1.4c1.5.8 3.1 1.2 4.8 1.2 5.5 0 10-4.5 10-10S17.5 2 12 2zm0 18c-1.5 0-3-.4-4.2-1.1l-.3-.2-3.1.8.8-3-.2-.3C4.4 15 4 13.5 4 12c0-4.4 3.6-8 8-8s8 3.6 8 8-3.6 8-8 8zm4.4-6c-.2-.1-1.4-.7-1.6-.8-.2-.1-.4-.1-.5.1-.2.2-.6.8-.7.9-.1.2-.3.2-.5.1-1.4-.7-2.3-1.2-3.2-2.8-.2-.4.2-.4.6-1.2.1-.2 0-.4 0-.5-.1-.1-.5-1.3-.7-1.8-.2-.4-.4-.4-.5-.4h-.5c-.2 0-.4.1-.6.3-.2.2-.8.8-.8 1.9 0 1.1.8 2.2.9 2.4.1.2 1.6 2.5 4 3.4.6.2 1 .4 1.3.5.6.2 1.1.1 1.5.1.5-.1 1.4-.6 1.6-1.1.2-.5.2-1 .1-1.1-.1-.1-.2-.2-.4-.3z"
+        />
+      </svg>
+    </a>
+
+    <script src="js/properties-data.js"></script>
+    <script src="js/script.js"></script>
+    <script>
+      // ============================================================
+      // RENDER PROPERTY PAGE FROM ?id= URL PARAMETER
+      // ============================================================
+      (function () {
+        var params = new URLSearchParams(window.location.search);
+        var id = parseInt(params.get("id"), 10);
+        var property = PROPERTIES.find(function (p) {
+          return p.id === id;
+        });
+
+        var container = document.getElementById("propertyContent");
+
+        if (!property) {
+          container.innerHTML =
+            '<div class="not-found">' +
+            "<h2>Property Not Found</h2>" +
+            "<p>This listing may have been sold, rented, or removed.</p>" +
+            '<a href="listings.html" class="btn btn-clay">Browse All Listings</a>' +
+            "</div>";
+          return;
+        }
+
+        document.getElementById("pageTitle").textContent =
+          property.title + " | Peace Building and Real Estate";
+
+        var badgeClass =
+          property.type === "sale"
+            ? "badge-sale"
+            : property.type === "rent"
+              ? "badge-rent"
+              : "badge-land";
+
+        var thumbsHtml = property.images
+          .map(function (img, i) {
+            return (
+              '<img src="' +
+              img +
+              '" class="' +
+              (i === 0 ? "active-thumb" : "") +
+              '" onclick="swapImg(this)" alt="' +
+              property.title +
+              " photo " +
+              (i + 1) +
+              '" onerror="this.onerror=null;this.src=\'./images/placeholder.svg\';" />'
+            );
+          })
+          .join("");
+
+        var specsHtml = "";
+        if (property.beds)
+          specsHtml +=
+            '<div class="spec-item"><strong>' +
+            property.beds +
+            "</strong><span>Bedrooms</span></div>";
+        if (property.baths)
+          specsHtml +=
+            '<div class="spec-item"><strong>' +
+            property.baths +
+            "</strong><span>Bathrooms</span></div>";
+        specsHtml +=
+          '<div class="spec-item"><strong>' +
+          property.size +
+          "</strong><span>" +
+          (property.type === "land" ? "Plot Size" : "Size") +
+          "</span></div>";
+        if (property.yearBuilt)
+          specsHtml +=
+            '<div class="spec-item"><strong>' +
+            property.yearBuilt +
+            "</strong><span>Year Built</span></div>";
+
+        var amenitiesHtml = property.amenities
+          .map(function (a) {
+            return '<span class="amenity-chip">' + a + "</span>";
+          })
+          .join("");
+
+        var videoHtml = "";
+        if (property.video) {
+          videoHtml =
+            '<div class="video-block">' +
+            "<h3>Video Walkthrough</h3>" +
+            '<div class="video-wrap"><video controls preload="metadata" src="' +
+            property.video +
+            '"></video></div>' +
+            "</div>";
+        }
+
+        var waMessage = encodeURIComponent(
+          "Hi! I'm interested in the " +
+            property.title +
+            " (Ref PBR-" +
+            property.id +
+            ")",
+        );
+
+        container.innerHTML =
+          '<p class="breadcrumb"><a href="index.html">Home</a> / <a href="listings.html">Listings</a> / ' +
+          property.title +
+          "</p>" +
+          '<div class="property-layout">' +
+          "<div>" +
+          '<div class="gallery-main"><img src="' +
+          property.images[0] +
+          '" alt="' +
+          property.title +
+          '" id="mainImg" onerror="this.onerror=null;this.src=\'./images/placeholder.svg\';" /></div>' +
+          '<div class="gallery-thumbs">' +
+          thumbsHtml +
+          "</div>" +
+          '<div class="property-header-row">' +
+          '<h1 class="property-title">' +
+          property.title +
+          "</h1>" +
+          '<div class="property-badges">' +
+          '<span class="badge-pill ' +
+          badgeClass +
+          '">' +
+          property.typeLabel +
+          "</span>" +
+          '<span class="badge-pill badge-verified"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="#123a2e" stroke-width="3"><path d="M5 13l4 4L19 7"/></svg> Verified Title</span>' +
+          "</div>" +
+          "</div>" +
+          '<p class="property-landmark">📍 ' +
+          property.area +
+          " — " +
+          property.landmark +
+          "</p>" +
+          '<div class="property-specs-row">' +
+          specsHtml +
+          "</div>" +
+          '<div class="property-desc-block"><h3>Description</h3><p>' +
+          property.description +
+          "</p></div>" +
+          videoHtml +
+          '<div class="amenities-block"><h3>Amenities</h3><div class="amenities-list">' +
+          amenitiesHtml +
+          "</div></div>" +
+          '<div class="title-doc-block">' +
+          '<span class="seal seal--sm"><span class="seal-text">Verified</span></span>' +
+          '<div><h3 style="margin-bottom:0.4rem;">' +
+          property.titleDoc +
+          "</h3><p>" +
+          property.titleDocNote +
+          "</p></div>" +
+          "</div>" +
+          '<div class="map-block">' +
+          "<h3>Location</h3>" +
+          '<div class="map-embed"><iframe src="https://www.google.com/maps?q=' +
+          encodeURIComponent(property.mapQuery) +
+          '&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Property location map"></iframe></div>' +
+          "</div>" +
+          "</div>" +
+          "<div>" +
+          '<div class="contact-card">' +
+          '<p class="contact-price">' +
+          property.priceLabel +
+          " <span>" +
+          property.priceFrequency +
+          "</span></p>" +
+          '<p class="contact-note">Ref: PBR-2026-00' +
+          property.id +
+          "</p>" +
+          '<div class="agent-row">' +
+          '<div class="agent-avatar">P</div>' +
+          "<div><strong>Peace Building &amp; Real Estate</strong><span>Verified Agent &middot; Udu &amp; Warri</span></div>" +
+          "</div>" +
+          '<div class="contact-btns">' +
+          '<a href="https://wa.me/2348075377421?text=' +
+          waMessage +
+          '" target="_blank" rel="noopener" class="btn btn-wa btn-full">Enquire on WhatsApp</a>' +
+          '<a href="tel:+2348075377421" class="btn btn-outline--light btn-full">Call Agent</a>' +
+          "</div>" +
+          "</div>" +
+          "</div>" +
+          "</div>";
+      })();
+
+      function swapImg(thumb) {
+        document.getElementById("mainImg").src = thumb.src;
+        document
+          .querySelectorAll(".gallery-thumbs img")
+          .forEach(function (img) {
+            img.classList.remove("active-thumb");
+          });
+        thumb.classList.add("active-thumb");
+      }
+    </script>
+  </body>
+</html>
