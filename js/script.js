@@ -58,12 +58,16 @@ document.addEventListener("DOMContentLoaded", function () {
   }
 
   // ============================================================
-  // LISTINGS FILTER (on listings.html) — type + beds + price, combined
+  // LISTINGS FILTER (on listings.html) — type + beds + price + keyword, combined
   // ============================================================
   var filterBtns = document.querySelectorAll(".filter-btn");
   var listingCards = document.querySelectorAll(".listing-card[data-category]");
   var bedFilter = document.getElementById("bedFilter");
   var priceFilter = document.getElementById("priceFilter");
+  var urlParams = new URLSearchParams(window.location.search);
+  var searchQuery = urlParams.get("q")
+    ? urlParams.get("q").toLowerCase().trim()
+    : "";
 
   function applyFilters() {
     var activeTypeBtn = document.querySelector(".filter-btn.active");
@@ -93,14 +97,24 @@ document.addEventListener("DOMContentLoaded", function () {
         priceMatch = cardPrice >= min && cardPrice <= max;
       }
 
-      if (typeMatch && bedsMatch && priceMatch) {
+      var textMatch = true;
+      if (searchQuery) {
+        var titleEl = card.querySelector(".listing-title");
+        var landmarkEl = card.querySelector(".listing-landmark");
+        var haystack =
+          (titleEl ? titleEl.textContent : "") +
+          " " +
+          (landmarkEl ? landmarkEl.textContent : "");
+        textMatch = haystack.toLowerCase().indexOf(searchQuery) !== -1;
+      }
+
+      if (typeMatch && bedsMatch && priceMatch && textMatch) {
         card.style.display = "";
         visibleCount++;
       } else {
         card.style.display = "none";
       }
     });
-
     var noResults = document.getElementById("noResults");
     if (noResults) {
       noResults.style.display = visibleCount === 0 ? "block" : "none";

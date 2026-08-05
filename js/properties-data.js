@@ -28,7 +28,7 @@ const PROPERTIES = [
       "Commercial land in Obubu Town, Udu LGA — about a 10 minute drive from Ugbogo Market.",
     amenities: [],
     // TODO: swap for real photo of this property once client sends it — obubu.jpg was referenced but never uploaded
-    images: ["./images/placeholder.svg"],
+    images: ["./images/obubu.jpg"],
   },
   {
     id: 11,
@@ -79,7 +79,7 @@ const PROPERTIES = [
       "Residential land measuring 100ft by 100ft in the Okolor Inland community, Udu.",
     amenities: [],
     // TODO: swap for real photo of this property once client sends it — okolor.jpg was referenced but never uploaded
-    images: ["./images/placeholder.svg"],
+    images: ["./images/okolor.jpg"],
   },
   {
     id: 13,
