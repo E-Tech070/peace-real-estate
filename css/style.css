@@ -885,11 +885,16 @@ section {
   overflow: hidden;
   aspect-ratio: 3/4;
 }
+.neighborhood-card iframe {
+  width: 100%;
+  height: 100%;
+  border: 0;
+  display: block;
+  pointer-events: none;
+}
 .neighborhood-card img {
   width: 100%;
   height: 100%;
-  object-fit: cover;
-  transition: transform 0.5s ease;
 }
 .neighborhood-card:hover img {
   transform: scale(1.08);
