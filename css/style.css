@@ -908,7 +908,24 @@ section {
   );
   display: flex;
   align-items: flex-end;
+  justify-content: space-between;
   padding: 1.1rem;
+  pointer-events: none;
+}
+.neighborhood-map-link {
+  pointer-events: auto;
+  font-size: 0.65rem;
+  font-weight: 600;
+  color: var(--cream);
+  background: rgba(255, 255, 255, 0.15);
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  padding: 0.35rem 0.6rem;
+  border-radius: 100px;
+  white-space: nowrap;
+  backdrop-filter: blur(4px);
+}
+.neighborhood-map-link:hover {
+  background: rgba(255, 255, 255, 0.3);
 }
 .neighborhood-name {
   font-family: var(--display);
